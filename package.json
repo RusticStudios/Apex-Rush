@@ -1,0 +1,12 @@
+{
+  "name": "apex-rush",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build_web.py",
+    "models": "node tools/make_models.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

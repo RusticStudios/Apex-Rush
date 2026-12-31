@@ -1,0 +1,40 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Works both ways: project files uploaded directly, or just the .zip uploaded
+      - name: Find the project
+        id: find
+        run: |
+          if [ ! -f settings.gradle ] && ! ls */settings.gradle >/dev/null 2>&1; then
+            for z in *.zip; do unzip -oq "$z"; done
+          fi
+          if [ -f settings.gradle ]; then dir=.; else dir=$(dirname "$(ls */settings.gradle | head -n 1)"); fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.7"
+
+      - name: Build
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: gradle :app:assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ApexRush-apk
+          path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

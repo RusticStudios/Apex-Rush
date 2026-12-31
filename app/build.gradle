@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.apexrush.game"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.apexrush.game"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Key for installing the APK yourself. For Google Play, make your own private key instead.
+    signingConfigs {
+        sideload {
+            storeFile file("signing/apexrush.keystore")
+            storePassword "apexrush"
+            keyAlias "apexrush"
+            keyPassword "apexrush"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sideload
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}

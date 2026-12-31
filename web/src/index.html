@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Apex Rush</title>
+<!--META-->
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="view"></div>
+
+<div id="splash" class="screen"><img class="emblem" src="emblem.svg" alt=""><img class="word" src="logo.svg" alt="Apex Rush"><div class="track"><div id="bar"></div></div><p id="splashText">Loading textures and models…</p></div>
+
+<div id="home" class="screen" hidden>
+  <div class="side">
+    <img class="word" src="logo.svg" alt="Apex Rush">
+    <button class="big pulse" id="play"><i data-icon="play"></i><span>PLAY STORY<small id="playSub"></small></span></button>
+    <div class="tiles three"><button data-go="story"><i data-icon="book"></i>Story</button><button data-go="levels"><i data-icon="flag"></i>Career</button><button data-go="garage"><i data-icon="car"></i>Garage</button></div>
+    <div class="dock"><button data-go="records"><i data-icon="trophy"></i>Records</button><button data-go="daily" id="dailyBtn"><i data-icon="gift"></i>Daily</button><button data-go="help"><i data-icon="help"></i>How to</button><button data-go="settings"><i data-icon="gear"></i>Settings</button></div>
+  </div>
+  <div class="wallet"><span><i data-icon="coin"></i><b id="coins">0</b></span><span><i data-icon="star"></i><b id="starTotal"></b></span></div>
+  <button class="carchip" data-go="garage"><small>YOUR CAR</small><b id="carName"></b><span>Change ›</span></button>
+</div>
+
+<div id="story" class="screen panel" hidden><header><button class="back" data-go="home">‹ Back</button><h2>Story</h2><div id="chTabs"></div></header><div id="chBanner"><b id="chName"></b><span id="chBlurb"></span><em id="chStars"></em></div><div id="nodes" class="scroll"></div></div>
+
+<div id="briefing" class="screen" hidden><div id="bImg"></div><div class="brief scroll"><small id="bKicker"></small><h2 id="bTitle"></h2><div id="bTalk" class="talk"></div><div class="goal"><i data-icon="flag"></i><span><b id="bGoal"></b><small id="bInfo"></small></span></div><div class="menu"><button id="bBack">‹ Back</button><button class="big" id="bStart">Start ▶</button></div></div></div>
+
+<div id="levels" class="screen panel" hidden><header><button class="back" data-go="home">‹ Back</button><h2>Career</h2><span>Finish top 3 to unlock the next race</span></header><div id="levelGrid" class="scroll"></div></div>
+
+<div id="garage" class="screen" hidden>
+  <header class="gbar"><button class="back" data-go="home">‹ Back</button><h2>Garage</h2><span class="pill"><i data-icon="star"></i><b id="gStars"></b></span><span class="pill"><i data-icon="coin"></i><b id="gCoins"></b></span></header>
+  <aside id="gPanel"><div class="name"><b id="gName"></b><span>CLASS <em id="gClass"></em></span></div><div class="rating"><span>RATING</span><b>★ <em id="gRating"></em></b></div><div id="gStats"></div></aside>
+  <button class="arrow left" data-step="-1" aria-label="Previous car">‹</button><button class="arrow right" data-step="1" aria-label="Next car">›</button>
+  <div id="gTray" class="scroll" hidden></div>
+  <nav class="gnav"><button data-tray="cars"><i data-icon="car"></i>Choice of car</button><button data-tray="up"><i data-icon="bolt"></i>Upgrades</button><button data-tray="paint"><i data-icon="drift"></i>Paint</button><button id="gAction"></button></nav>
+</div>
+
+<div id="records" class="screen panel" hidden><header><button class="back" data-go="home">‹ Back</button><h2>Records</h2><span></span></header><div class="scroll"><div id="statGrid"></div><h3>Best laps</h3><div id="bestList"></div></div></div>
+
+<div id="daily" class="screen panel" hidden><header><button class="back" data-go="home">‹ Back</button><h2>Daily Rewards</h2><span id="streakText"></span></header><div id="dayGrid"></div><button class="big" id="claim"></button></div>
+
+<div id="help" class="screen panel" hidden><header><button class="back" data-go="home">‹ Back</button><h2>How to Play</h2><span></span></header><div class="scroll" id="helpGrid">
+  <article><i data-icon="car"></i><b>Drive</b><p>The car accelerates by itself. Steer with ◀ ▶ (or tilt the phone) and press BRAKE before sharp corners.</p></article>
+  <article><i data-icon="drift"></i><b>Drift</b><p>Hold DRIFT while turning. A long slide fills your nitro bar.</p></article>
+  <article><i data-icon="bolt"></i><b>Nitro</b><p>Hold NITRO on straights. Collecting gold stars also refills it.</p></article>
+  <article><i data-icon="star"></i><b>Three stars</b><p>Win the race while keeping damage under 40%. Winning gives two stars, a podium one.</p></article>
+  <article><i data-icon="flag"></i><b>Story and career</b><p>Sixty story events in six chapters, plus nine career races. Each event shows its own goal.</p></article>
+  <article><i data-icon="car"></i><b>Credits</b><p>Car model based on “Car Concept” from the Khronos glTF Sample Assets (CC BY 4.0), modified. Rock and ground textures from the Babylon.js Assets library (CC BY 4.0), modified.</p></article>
+  <article><i data-icon="gear"></i><b>Too slow?</b><p>Settings › Graphics › Quality: Low, or set the frame rate to 60.</p></article>
+</div></div>
+
+<div id="settings" class="screen panel" hidden><header><button class="back" id="back">‹ Back</button><h2>Settings</h2><div id="tabs"></div></header><div id="options" class="scroll"></div></div>
+
+<div id="hud" class="screen" hidden>
+  <div id="tags"></div>
+  <div id="top" class="plate"><small>PROGRESS</small><b id="progress">0%</b><div id="lap"></div><div id="hcoins"></div></div>
+  <div id="rank" class="plate"><small>POS</small><div class="p"><span id="pos">6</span><small id="posN">/6</small></div><div id="time"></div></div>
+  <div id="boost"><i data-icon="bolt"></i><div><div class="track n"><div id="nitrobar"></div></div><div class="track d"><div id="dmgbar"></div></div></div></div>
+  <div id="topright"><button class="ic" id="camBtn" aria-label="Camera"><i data-icon="camera"></i></button><button class="ic" id="pauseBtn" aria-label="Pause"><i data-icon="pause"></i></button></div>
+  <canvas id="mini" width="160" height="160"></canvas>
+  <div id="objective"></div>
+  <div id="drift"></div>
+  <div id="dash"><div id="gauge"><svg viewBox="-50 -50 100 100"></svg><div id="needle"></div><span id="speed">0</span><small>KM/H · <b id="gear">1</b></small></div><small id="fps"></small></div>
+  <div id="lpad"><div data-k="left">◀</div><div data-k="right">▶</div></div>
+  <div id="rpad"><div data-k="brake">BRAKE</div><div data-k="drift">DRIFT</div><div data-k="nitro">NITRO</div></div>
+</div>
+
+<div id="pause" class="screen dim" hidden><h2>Paused</h2><button class="big" id="resume">Resume</button><div class="menu"><button id="restart">↻ Restart</button><button data-go="settings">Settings</button><button id="quit">Home</button></div></div>
+
+<div id="results" class="screen dim" hidden>
+  <div class="cols"><div><h1 id="rTitle"></h1><p id="rGoal"></p><div id="rStars"></div><div id="rCoins"></div></div><div><table id="rTable"></table><p id="rBest"></p><div id="rTalk" class="talk"></div></div></div>
+  <div class="menu"><button id="rHome">Home</button><button id="again">↻ Retry</button><button class="big" id="next">Next race ▶</button></div>
+</div>
+
+<div id="loading" hidden><img src="emblem.svg" alt=""><h2 id="loadingText"></h2><div class="spin"></div><p id="tip"></p></div>
+<div id="flash"></div><div id="toasts"></div>
+<script src="game.js"></script>
+</body></html>
